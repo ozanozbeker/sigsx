@@ -1,0 +1,28 @@
+[project]
+name = "sigsx"
+version = "0.1.0"
+description = "The StatQuest Illustrated Guide to Statistics - with Marimo, Polars, & Altair"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "altair>=6.2.2",
+  "marimo[recommended]>=0.24.2",
+  "polars>=1.44.2",
+  "vegafusion>=2.0.3",
+  "vl-convert-python>=1.9.0.post1",
+]
+
+[dependency-groups]
+dev = [
+  "pyrefly>=1.3.0",
+  "ruff>=0.16.7",
+]
+
+[tool.ruff.lint]
+ignore = [
+  "ANN001",  # cell parameters are marimo-injected refs
+  "ANN202",  # cell signatures are generated
+  "B018",  # a cell's last bare expression is its output
+  "INP001",  # notebooks are scripts, not a package
+  "PLR1711",  # marimo often closes cells with a bare return
+]
